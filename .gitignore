@@ -1,12 +1,29 @@
+# Virtual environment and Python cache
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-data/
-outputs/
-*.pkl
+# Exclude original datasets, but include demo CSVs
+data/*
+!data/mocha_historical.csv
+!data/second_cyclone_demo_clean.csv
+!data/no_cyclone_demo.csv
 
+# Generated outputs
+outputs/
+
+# Exclude temporary model files
+*.pkl
+*.joblib
+
+# Include required trained models
+!models/final_wind_intensity_model.pkl
+!models/wind_intensity_imputer.pkl
+!models/wind_intensity_scaler.pkl
+!models/final_cyclone_detection_model.joblib
+!models/detection_features.joblib
+
+# Secrets
 .env
 *.key
-*.joblib
